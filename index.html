@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <title>Taking your Angular [Elements] to go — Presentation @ AngularConnect 2025</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
-    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css">
-    <link rel="stylesheet" href="node_modules/highlight.js/styles/base16/material-darker.css" />
+    <!-- Import CSS files with proper Vite handling -->
+    <link rel="stylesheet" href="./node_modules/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="./node_modules/reveal.js/dist/theme/black.css">
+    <link rel="stylesheet" href="./node_modules/highlight.js/styles/base16/material-darker.css" />
 
     <!-- Styles for Angular Elements -->
-    <link rel="stylesheet" href="elements-demo/dist/app-host/browser/styles.css" />
-    <link rel="stylesheet" href="node_modules/igniteui-webcomponents-grids/grids/themes/dark/material.css" />
+    <link rel="stylesheet" href="./elements-demo/dist/app-host/browser/styles.css" />
+    <link rel="stylesheet" href="./node_modules/igniteui-webcomponents-grids/grids/themes/dark/material.css" />
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
     <div class="reveal">
@@ -26,35 +27,28 @@
         </section>
       </div>
     </div>
-    <script src="node_modules/reveal.js/dist/reveal.js"></script>
-    <script src="node_modules/reveal.js/plugin/markdown/markdown.js"></script>
-    <script src="node_modules/reveal.js/plugin/highlight/highlight.js"></script>
-    <script src="node_modules/reveal.js-mermaid-plugin/plugin/mermaid/mermaid.js"></script>
-
+    <!-- Reveal.js and plugins are now imported in the module script -->
 
     <!-- Polyfills and main.js for Angular Elements -->
-    <script src="elements-demo/dist/app-host/browser/polyfills.js" type="module"></script>
-    <script src="elements-demo/dist/app-host/browser/main.js"  type="module"></script>
+    <script type="module" src="./elements-demo/dist/app-host/browser/polyfills.js"></script>
+    <script type="module" src="./elements-demo/dist/app-host/browser/main.js"></script>
 
-    <script type="importmap">
-    {
-      "imports": {
-        "lit": "/node_modules/lit/index.js",
-        "lit/decorators.js": "/node_modules/lit/decorators.js",
-        "lit/directives/": "/node_modules/lit/directives/",
-        "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-        "@lit/reactive-element/decorators/": "/node_modules/@lit/reactive-element/decorators/",
-        "lit-html": "/node_modules/lit-html/lit-html.js",
-        "lit-html/": "/node_modules/lit-html/",
-        "lit-element/": "/node_modules/lit-element/"
-      }
-    }
-    </script>
-    <script src="node_modules/igniteui-webcomponents-grids/grids/combined.js" type="module"></script>
+    <!-- Using Vite's optimizeDeps and resolve.alias instead of importmap -->
+    <script type="module" src="./node_modules/igniteui-webcomponents-grids/grids/combined.js"></script>
 
     <script type="module">
-      import data from '/assets/grid-data.json' with { type: "json" };
+      // Import required modules
+      import Reveal from './node_modules/reveal.js/dist/reveal.esm.js';
+      import RevealMarkdown from './node_modules/reveal.js/plugin/markdown/markdown.esm.js';
+      import RevealHighlight from './node_modules/reveal.js/plugin/highlight/highlight.esm.js';
+      import RevealMermaid from './node_modules/reveal.js-mermaid-plugin/plugin/mermaid/mermaid.esm.js';
       import { html } from 'lit';
+      
+      // Use fetch instead of direct import for JSON data
+      const response = await fetch('./assets/grid-data.json');
+      const data = await response.json();
+
+      // Initialize Reveal
       const deck = new Reveal({
         hash: true,
         plugins: [ RevealMarkdown, RevealMermaid, RevealHighlight ]
