@@ -11,6 +11,17 @@ export default defineConfig({
     emptyOutDir: true,
     // Keep the original directory structure
     copyPublicDir: true,
+    // Enable minification explicitly
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: false,
+        drop_debugger: true
+      },
+      output: {
+        comments: false
+      }
+    },
     // Ensure node_modules are processed correctly
     commonjsOptions: {
       include: [/node_modules/],
@@ -36,6 +47,33 @@ export default defineConfig({
         },
         chunkFileNames: 'assets/js/[name]-[hash].js',
         entryFileNames: 'assets/js/[name]-[hash].js',
+        // Configure code splitting for better performance
+        manualChunks: (id) => {
+          // Chunk for reveal.js core
+          if (id.includes('reveal.js/dist/reveal')) {
+            return 'reveal-core';
+          }
+          
+          // Chunk for reveal.js plugins
+          if (id.includes('reveal.js/plugin')) {
+            return 'reveal-plugins';
+          }
+          
+          // Chunk for lit libraries
+          if (id.includes('lit') || id.includes('reactive-element')) {
+            return 'lit-libs';
+          }
+          
+          // Chunk for Ignite UI components
+          if (id.includes('igniteui-webcomponents')) {
+            return 'igniteui';
+          }
+          
+          // Vendor chunk for remaining node_modules
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        },
       }
     }
   },
